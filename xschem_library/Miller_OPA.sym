@@ -1,0 +1,33 @@
+v {xschem version=3.4.8RC file_version=1.3}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+V {}
+S {}
+F {}
+E {}
+L 4 0 -50 0 -30 {}
+L 4 -60 40 -40 40 {}
+L 4 60 0 80 0 {}
+L 4 -60 0 -40 0 {}
+L 4 -60 -30 -40 -30 {}
+L 4 0 30 0 50 {}
+L 4 -40 -50 -40 50 {}
+L 4 -40 -50 60 -0 {}
+L 4 -40 50 60 0 {}
+B 5 -2.5 -52.5 2.5 -47.5 {name=VDD sig_type=std_logic dir=in}
+B 5 -62.5 37.5 -57.5 42.5 {name=ibias sig_type=std_logic dir=in}
+B 5 77.5 -2.5 82.5 2.5 {name=OUT dir=out}
+B 5 -62.5 -2.5 -57.5 2.5 {name=INM dir=in}
+B 5 -62.5 -32.5 -57.5 -27.5 {name=INP dir=in}
+B 5 -2.5 47.5 2.5 52.5 {name=VSS dir=in}
+T {@symname} -33 -6 0 0 0.2 0.2 {}
+T {@name} 40 -52 0 0 0.2 0.2 {}
+T {VDD} 5 -54 0 0 0.2 0.2 {}
+T {ibias} -67.5 24.75 0 0 0.2 0.2 {}
+T {OUT} 85 -14 0 1 0.2 0.2 {}
+T {INM} -65 -14 0 0 0.2 0.2 {}
+T {INP} -65 -44 0 0 0.2 0.2 {}
+T {VSS} 5 41 0 0 0.2 0.2 {}

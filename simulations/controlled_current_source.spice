@@ -1,0 +1,58 @@
+** sch_path: /mnt/d/Study/Masters/Projects/VCCS/xschem_library/controlled_current_source.sch
+**.subckt controlled_current_source
+VDD VDD GND 1.8
+VSS GND VSS 0
+Vinp Vinp GND 100m ac 1 pulse(0 100m 20n 50n 50n 200n 500n)
+Viout VDD net2 0
+.save i(viout)
+Ibias Ibias GND 20u
+XM1 net2 net1 FB FB sg13_lv_nmos w=200u l=150n ng=1
+R0 FB VSS 25
+.save v(fb)
+x1 VDD Ibias net1 FB Vinp VSS Miller_OPA
+**** begin user architecture code
+ .lib cornerMOSlv.lib mos_tt
+
+
+
+.include controlled_current_source.save
+.param temp=27
+.control
+save all
+op
+write controlled_current_source.raw
+set appendwrite
+dc Vinp 0 100m 100u
+write controlled_current_source.raw
+set appendwrite
+tran 100n 2u
+write controlled_current_source.raw
+loop
+.endc
+
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  xschem_library/Miller_OPA.sym # of pins=6
+** sym_path: /mnt/d/Study/Masters/Projects/VCCS/xschem_library/Miller_OPA.sym
+** sch_path: /mnt/d/Study/Masters/Projects/VCCS/xschem_library/Miller_OPA.sch
+.subckt Miller_OPA VDD ibias OUT INM INP VSS
+*.ipin ibias
+*.ipin VDD
+*.ipin INM
+*.ipin VSS
+*.ipin INP
+*.opin OUT
+XM1 net2 net2 VSS VSS sg13_lv_nmos w=48u l=500n ng=16
+XM2 net2 INM source VDD sg13_lv_pmos w=6u l=600n ng=2 m=4
+XM3 net1 INP source VDD sg13_lv_pmos w=6u l=600n ng=2 m=4
+XM4 net1 net2 VSS VSS sg13_lv_nmos w=48u l=500n ng=16
+XM5 source ibias VDD VDD sg13_lv_pmos w=24u l=150n ng=8
+XM6 ibias ibias VDD VDD sg13_lv_pmos w=6u l=150n ng=2
+XM7 OUT ibias VDD VDD sg13_lv_pmos w=24u l=150n ng=8
+XM8 OUT net1 VSS VSS sg13_lv_nmos w=48u l=500n ng=16
+.ends
+
+.GLOBAL GND
+.end
